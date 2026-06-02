@@ -1,0 +1,53 @@
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+*.egg
+*.pyo
+*.pyd
+*.so
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+build/
+dist/
+.coverage
+htmlcov/
+
+# IDE / Editor
+.idea/
+.vscode/
+*.iml
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs
+*.log
+
+# Runtime / temp files
+*.pid
+*.tmp
+
+# Local storage with downloaded media and reports
+storage/**/*
+!storage/.gitkeep
+!storage/videos/.gitkeep
+!storage/audio/.gitkeep
+!storage/images/.gitkeep
+!storage/reports/.gitkeep
+!storage/cookies/.gitkeep
+
+# Optional local cookies/secrets
+storage/cookies/*.txt
+
+# Project-specific temp artifacts
+tz_extracted.txt

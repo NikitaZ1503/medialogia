@@ -1,0 +1,24 @@
+# GPU-образ для Celery worker (транскрибация на NVIDIA, в т.ч. RTX 50xx / Blackwell).
+# CUDA-драйвер пробрасывается с хоста через nvidia-container-toolkit,
+# а cuBLAS / cuDNN 9 ставятся через pip и подключаются по LD_LIBRARY_PATH.
+FROM python:3.11-slim
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    ffmpeg \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /app
+
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt \
+    && pip install --no-cache-dir nvidia-cublas-cu12 "nvidia-cudnn-cu12==9.*"
+
+# CTranslate2 ищет cuBLAS/cuDNN здесь
+ENV LD_LIBRARY_PATH=/usr/local/lib/python3.11/site-packages/nvidia/cublas/lib:/usr/local/lib/python3.11/site-packages/nvidia/cudnn/lib
+ENV NVIDIA_VISIBLE_DEVICES=all
+ENV NVIDIA_DRIVER_CAPABILITIES=compute,utility
+
+COPY . .
+
+ENV PYTHONPATH=/app
+ENV PYTHONUNBUFFERED=1
